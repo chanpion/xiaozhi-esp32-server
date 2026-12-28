@@ -226,7 +226,7 @@ public class RAGFlowClient {
 
     /**
      * 发送流式 POST 请求 (SSE)
-     * 使用 Java 21 HttpClient 实现
+     * 使用 Java 17 HttpClient 实现
      *
      * @param endpoint API端点
      * @param body     请求体
