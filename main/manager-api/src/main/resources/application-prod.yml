@@ -1,0 +1,105 @@
+# manager-api 外部配置文件（与 jar、启停脚本同目录）
+# 本文件优先级高于 jar 内置配置；部署前请按服务器实际修改 MySQL / Redis 地址与密码
+
+server:
+  port: 8002
+  tomcat:
+    uri-encoding: UTF-8
+    threads:
+      max: 1000
+      min-spare: 30
+  servlet:
+    context-path: /xiaozhi
+    session:
+      cookie:
+        http-only: true
+
+spring:
+  # 单文件部署不设置 profiles.active，避免加载 jar 内置的 application-dev.yml
+  # 如需指定环境，可在启动脚本前设置 SPRING_PROFILES_ACTIVE 环境变量
+  messages:
+    encoding: UTF-8
+    basename: i18n/messages
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+  main:
+    allow-bean-definition-overriding: true
+
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://127.0.0.1:3306/xiaozhi_esp32_server?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC&nullCatalogMeansCurrent=true&useSSL=false&allowPublicKeyRetrieval=true
+      username: root
+      password: sted801          # 按服务器 MySQL 实际密码修改
+      initial-size: 10
+      max-active: 100
+      min-idle: 10
+      max-wait: 6000
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      stat-view-servlet:
+        enabled: false
+      filter:
+        stat:
+          log-slow-sql: true
+          slow-sql-millis: 1000
+          merge-sql: false
+        wall:
+          config:
+            multi-statement-allow: true
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: 937599           # Redis 无密码时留空
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+        shutdown-timeout: 100ms
+
+knife4j:
+  enable: true                   # 生产环境建议设为 false
+  production: false
+  basic:
+    enable: false
+    username: admin
+    password: admin
+  setting:
+    enableFooter: false
+
+renren:
+  redis:
+    open: true
+  xss:
+    enabled: true
+    exclude-urls:
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  typeAliasesPackage: xiaozhi.modules.*.entity
+  global-config:
+    db-config:
+      id-type: ASSIGN_ID
+    banner: false
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+  configuration-properties:
+    prefix:
+    blobType: BLOB
+    boolValue: TRUE
